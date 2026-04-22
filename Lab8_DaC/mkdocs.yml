@@ -1,0 +1,15 @@
+site_name: Ticketing Admin API Docs
+theme:
+  name: material
+
+nav:
+  - Головна: README.md
+  - Архітектура:
+    - System Specification: architecture/SSD.md
+    - System Design: architecture/SDD.md
+    - Infrastructure: architecture/ISD.md
+  - Якість:
+    - Test Strategy: quality/test-strategy.md
+    - Traceability Matrix: quality/traceability-matrix.md
+  - Розробка:
+    - Onboarding: developer/onboarding.md
