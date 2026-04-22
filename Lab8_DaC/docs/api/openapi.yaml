@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: Ticketing Admin Core API
+  description: API для управління інвентарем квиткової платформи (API-first contract).
+  version: 1.0.0
+
+servers:
+  - url: https://api.ticketing-admin.com/v1
+
+# Додаємо опис тегів для красивого відображення в Swagger
+tags:
+  - name: Events Management
+    description: Операції для управління подіями, квотами та інвентарем
+
+paths:
+  /api/v1/admin/events:
+    post:
+      tags:
+        - Events Management
+      summary: Створення нової події
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventCreateRequest'
+      responses:
+        '201':
+          description: Подію успішно створено
+        '400':
+          description: Помилка валідації
+        '403':
+          description: Недостатньо прав
+
+  /api/v1/admin/events/{eventId}/tickets/inventory:
+    get:
+      tags:
+        - Events Management
+      summary: Отримання поточного залишку місць
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Стан інвентарю
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    EventCreateRequest:
+      type: object
+      required: [title, date, base_price]
+      properties:
+        title:
+          type: string
+          example: "Концерт гурту Океан Ельзи"
+        date:
+          type: string
+          format: date-time
+        base_price:
+          type: number
+          example: 1500.00

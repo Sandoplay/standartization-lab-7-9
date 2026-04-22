@@ -4,12 +4,18 @@ theme:
 
 nav:
   - Головна: README.md
+  - API Контракт (Backend):
+    - Swagger UI (Інтерактивно): api/swagger.md
+  - UI Компоненти (Frontend):
+    - Storybook: ui/storybook.md
   - Архітектура:
     - System Specification: architecture/SSD.md
     - System Design: architecture/SDD.md
     - Infrastructure: architecture/ISD.md
-  - Якість:
+  - Якість та Процеси:
     - Test Strategy: quality/test-strategy.md
     - Traceability Matrix: quality/traceability-matrix.md
+    - CI/CD Automation: process/ci-cd.md
+    - Definition of Done (DoD): process/definition-of-done.md
   - Розробка:
     - Onboarding: developer/onboarding.md
